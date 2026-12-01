@@ -1,0 +1,27 @@
+## Interface: 16001
+## Title: Xal's Places
+## Version: @project-version@
+## Notes: A tavern sign that opens into a honeycomb of the places you need on WoW: Forever - vendors, trainers, banks, mailboxes and more - with a compass that leads you there.
+## Author: XalaMental
+## X-License: All Rights Reserved - see LICENSE.md for full terms
+## X-Curse-Project-ID: 1841983
+## SavedVariables: XalsPlacesDB
+## IconTexture: Interface\AddOns\XalsPlaces\Icon.png
+## OptionalDeps: XalsXpeditedRoutes, ShortestPathForever, TomTom
+
+
+Bootstrap.lua
+BrandStyle.lua
+XalsSkins.lua
+Xals3D.lua
+WhatsNew.lua
+Helpers.lua
+Engine.lua
+PlacesHost.lua
+FamilyCompass.lua
+PlacesData.lua
+PlacesArrow.lua
+Places.lua
+PlacesComb.lua
+SettingsPanel.lua
+ChatCommands.lua
