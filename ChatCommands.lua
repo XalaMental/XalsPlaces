@@ -1,0 +1,40 @@
+-- ChatCommands.lua
+-- Xal's Places - /xplaces. The tavern sign and the settings window are the main way in;
+-- these are for those who'd rather type.
+local addonName, addonTable = ...
+
+local function Say(text)
+    print("|cff00ccffXal's Places:|r " .. text)
+end
+
+local function Help()
+    Say("Commands:")
+    print("  |cff00ff00/xplaces|r - Opens the settings.")
+    print("  |cff00ff00/xplaces go <place>|r - Points you at the nearest forge, anvil, fire, mailbox, inn, flight, stable, bank, auction, repair, general goods, food, reagents, ammo, pet trainer, a weapon master (for example /xplaces go daggers), your class trainer or a profession's trainer.")
+    print("  |cff00ff00/xplaces stop|r - Puts the compass away.")
+    print("  |cff00ff00/xplaces button|r - Shows or hides the tavern sign. |cff00ff00button reset|r puts it back.")
+end
+
+SLASH_XALSPLACES1 = "/xplaces"
+SlashCmdList["XALSPLACES"] = function(msg)
+    local text = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
+    local Places = addonTable.Places
+
+    if text == "" or text == "options" then
+        addonTable.SettingsPanel:Open()
+    elseif text == "help" then
+        Help()
+    elseif text == "stop" then
+        if addonTable.PlacesArrow then addonTable.PlacesArrow:Stop() end
+    elseif text == "button" or text == "button reset" then
+        if Places.standDown then
+            Say("Xal's Xpedited Routes is running Places: its button settings are under /xxr options.")
+        elseif text == "button reset" then
+            Places:ResetButtonPosition()
+        else
+            Places:SetButtonShown(not Places:ButtonShown())
+        end
+    else
+        Places:GoByWord((text:gsub("^go%s+", "")))
+    end
+end
