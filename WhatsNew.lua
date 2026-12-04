@@ -27,13 +27,14 @@ local Brand = addonTable.BrandStyle
 -- ── Update this block every release to match CHANGELOG.md ──────
 -- (no "version" field here on purpose - see note above)
 W.WHATS_NEW = {
-    date = "November 30, 2026",
-    intro = "Whoever you need, one click away.",
+    date = "December 4, 2026",
+    intro = "Cards instead of the honeycomb, and a nearest-vendor shortcut.",
     sections = {
         { heading = "New", items = {
-            "A tavern sign that opens into a honeycomb of forges, mailboxes, banks, vendors, trainers and more.",
-            "Profession trainers by rank, weapon masters for your class, and a pet trainer for hunters.",
-            "A compass that points the way and draws the path on your maps.",
+            "The honeycomb is gone. Click the tavern sign and four small piles of cards open beside it: Town, Shops, Training and Workshop.",
+            "Point at a pile and its cards fan out, each showing how far the nearest one is.",
+            "Vendors, weapon masters and professions open a second row of cards.",
+            "A Nearest Vendor card finds the closest vendor of any kind.",
         } },
     },
 }
