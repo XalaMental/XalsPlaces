@@ -5,7 +5,7 @@
 --
 -- "Go to the nearest ..." for places you keep needing: forge, anvil, cooking fire, mailbox, stable master,
 -- innkeeper, flight master, bank, auction house, repair vendor, other vendors, pet trainer, weapon master, your class trainer and the
--- profession trainers. A tavern sign of its own opens a honeycomb (PlacesComb.lua); picking a place points
+-- profession trainers. A tavern sign of its own opens piles of cards (PlacesComb.lua); picking a place points
 -- your arrow at the nearest one in the zone you're standing in, the same way the Xperimental
 -- dungeon waypoint does (Blizzard's map pin when the client has it, TomTom when its sync is
 -- on, otherwise our own arrow).
@@ -94,6 +94,9 @@ Places.WEAPONS = {
 -- The vendors behind the Vendors choice. key is the end of the PlacesData kind
 -- ("vendor_<key>"); words are the names /xxr go understands.
 Places.VENDORS = {
+    -- the nearest of any of the four kinds below, for when you only want somewhere to sell
+    { key = "any",     label = "Vendor",                words = { "any", "anyvendor", "nearest", "nearestvendor", "sell" },
+      kinds = { "vendor_general", "vendor_food", "vendor_reagent", "vendor_ammo" } },
     { key = "general", label = "General goods vendor",  words = { "general", "goods", "generalgoods" } },
     { key = "food",    label = "Food and drink vendor", words = { "food", "drink", "water", "foodanddrink" } },
     { key = "reagent", label = "Reagent vendor",        words = { "reagent", "reagents" } },
@@ -179,7 +182,7 @@ function Places:SetButtonShown(on)
     if not s then return end
     s.hide = (not on) or nil
     if self.button then
-        self.button:SetShown(on and true or false) -- the honeycomb goes with it
+        self.button:SetShown(on and true or false) -- the cards go with it
     elseif on then
         self:Init()
     end
@@ -234,25 +237,29 @@ function Places:Nearest(kind, want)
         return spot[3] == "N" or not side or spot[3] == side
     end
 
+    -- kind may also be a list of kinds (the nearest of any of them)
+    local kinds = type(kind) == "table" and kind or { kind }
     local playerContinent, pwx, pwy = WorldPoint(mapID, px, py)
     local best, bestYards, bestMap
 
     if playerContinent then
         for zoneMap, zone in pairs(addonTable.PLACES) do
-            local spots = zone[kind]
-            if spots then
-                for _, spot in ipairs(spots) do
-                    if Allowed(spot) then
-                        -- the world point of a spot never changes: worked out once and kept on the spot
-                        if spot.wc == nil then
-                            local c, wx, wy = WorldPoint(zoneMap, spot[1] / 100, spot[2] / 100)
-                            spot.wc, spot.wx, spot.wy = c or false, wx, wy
-                        end
-                        if spot.wc == playerContinent then
-                            local dx, dy = spot.wx - pwx, spot.wy - pwy
-                            local yards = math.sqrt(dx * dx + dy * dy)
-                            if not bestYards or yards < bestYards then
-                                best, bestYards, bestMap = spot, yards, zoneMap
+            for _, oneKind in ipairs(kinds) do
+                local spots = zone[oneKind]
+                if spots then
+                    for _, spot in ipairs(spots) do
+                        if Allowed(spot) then
+                            -- the world point of a spot never changes: worked out once and kept on the spot
+                            if spot.wc == nil then
+                                local c, wx, wy = WorldPoint(zoneMap, spot[1] / 100, spot[2] / 100)
+                                spot.wc, spot.wx, spot.wy = c or false, wx, wy
+                            end
+                            if spot.wc == playerContinent then
+                                local dx, dy = spot.wx - pwx, spot.wy - pwy
+                                local yards = math.sqrt(dx * dx + dy * dy)
+                                if not bestYards or yards < bestYards then
+                                    best, bestYards, bestMap = spot, yards, zoneMap
+                                end
                             end
                         end
                     end
@@ -262,12 +269,13 @@ function Places:Nearest(kind, want)
     else
         -- no world conversion on this client: only the zone you are in
         local zone = addonTable.PLACES[mapID]
-        local spots = zone and zone[kind]
-        for _, spot in ipairs(spots or {}) do
-            if Allowed(spot) then
-                local yards = Helpers.NodeDistanceYards(Engine, mapID, px, py, spot[1] / 100, spot[2] / 100)
-                if yards and (not bestYards or yards < bestYards) then
-                    best, bestYards, bestMap = spot, yards, mapID
+        for _, oneKind in ipairs(kinds) do
+            for _, spot in ipairs(zone and zone[oneKind] or {}) do
+                if Allowed(spot) then
+                    local yards = Helpers.NodeDistanceYards(Engine, mapID, px, py, spot[1] / 100, spot[2] / 100)
+                    if yards and (not bestYards or yards < bestYards) then
+                        best, bestYards, bestMap = spot, yards, mapID
+                    end
                 end
             end
         end
@@ -426,12 +434,9 @@ function Places:GoToCategory(key, profession, rank)
         end
         return self:GoToKind("weapon_" .. profession.key, profession.label .. " weapon master")
     elseif key == "vendor" then
-        -- here "profession" carries the vendor (a VENDORS entry)
-        if type(profession) ~= "table" then
-            Say("Say which vendor: " .. Host.command .. " general goods, food, reagents or ammo.")
-            return false
-        end
-        return self:GoToKind("vendor_" .. profession.key, profession.label)
+        -- here "profession" carries the vendor (a VENDORS entry); with none, any vendor will do
+        if type(profession) ~= "table" then profession = self.VENDORS[1] end
+        return self:GoToKind(profession.kinds or ("vendor_" .. profession.key), profession.label)
     elseif key == "class" then
         local token = select(2, UnitClass("player"))
         if not token then Say("Couldn't tell your class.") return false end
@@ -463,7 +468,7 @@ function Places:GoByWord(text)
     end
     text = (text or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
     if text == "" then
-        Say("Say where: forge, anvil, fire, mailbox, inn, flight, bank, auction, repair, general goods, food, reagents, ammo, pet, stable, weapon, class, or a profession (for example " .. Host.command .. " mining).")
+        Say("Say where: forge, anvil, fire, mailbox, inn, flight, bank, auction, repair, vendor, general goods, food, reagents, ammo, pet, stable, weapon, class, or a profession (for example " .. Host.command .. " mining).")
         return false
     end
     -- "weapon daggers" / "weapon master daggers": the weapon words after the category word
@@ -479,7 +484,7 @@ function Places:GoByWord(text)
             return self:GoToCategory("prof", name)
         end
     end
-    Say("I don't know \"" .. text .. "\". Try forge, anvil, fire, mailbox, inn, flight, bank, auction, repair, general goods, food, reagents, ammo, pet, stable, weapon, class, or a profession.")
+    Say("I don't know \"" .. text .. "\". Try forge, anvil, fire, mailbox, inn, flight, bank, auction, repair, vendor, general goods, food, reagents, ammo, pet, stable, weapon, class, or a profession.")
     return false
 end
 
@@ -508,7 +513,7 @@ local function SettleWithTheOther()
     end
 end
 
--- The button and its honeycomb are in PlacesComb.lua.
+-- The button and its cards are in PlacesComb.lua.
 local loader = CreateFrame("Frame")
 loader:RegisterEvent("PLAYER_LOGIN")
 loader:SetScript("OnEvent", function()
