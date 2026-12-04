@@ -122,7 +122,7 @@ local function HomePage()
         Note(card, "Places works on WoW: Forever.", 14)
         return
     end
-    Note(card, "Click the tavern sign and a honeycomb opens beside it. Pick a place and you're led to the nearest one on your continent. Drag the sign wherever you like it; the left side of your screen leaves the honeycomb room to open.", 14)
+    Note(card, "Click the tavern sign and four small piles of cards open beside it (Town, Shops, Training, Workshop). Point at a pile and its cards fan out, each with how far the nearest one is. Click a card and you're led to the nearest one on your continent. Drag the sign wherever you like it; the left side of your screen leaves the cards room to open.", 14)
 end
 
 local function ButtonPage()
@@ -130,7 +130,7 @@ local function ButtonPage()
     local card = NewCard("Tavern sign")
     Switch(card, "Show the Places button", function() return Places:ButtonShown() end,
         function(on) Places:SetButtonShown(on) end)
-    Note(card, "Click it to open the honeycomb. Drag it to move it.")
+    Note(card, "Click it to open the cards. Drag it to move it.")
 
     card = NewCard("Position")
     Note(card, "Puts the tavern sign back where it started.")
@@ -170,7 +170,7 @@ end
 
 local function PlacesPage()
     local Places = addonTable.Places
-    local card = NewCard("Show in the honeycomb")
+    local card = NewCard("Show in the cards")
     Note(card, "Switch off anything you never look for. The pet trainer shows for hunters only.")
     -- two columns
     local rows = math.ceil(#Places.CATEGORIES / 2)
@@ -208,7 +208,7 @@ end
 local function LookPage()
     local Skins = addonTable.Skins
     local card = NewCard("Skin")
-    Note(card, "Colors for this window and the honeycomb.")
+    Note(card, "Colors for this window and the cards.")
     local rows = math.ceil(#Skins.ORDER / 2)
     local grid = CreateFrame("Frame", nil, card)
     grid:SetSize(CONTENT_W - PAD * 2, rows * 64)
