@@ -10,10 +10,16 @@
 ## OptionalDeps: XalsXpeditedRoutes, ShortestPathForever, TomTom
 
 
+libs\LibStub\LibStub.lua
+libs\CallbackHandler\CallbackHandler-1.0.lua
+libs\LibDataBroker\LibDataBroker-1.1.lua
+libs\LibDBIcon\LibDBIcon-1.0.lua
+
 Bootstrap.lua
 BrandStyle.lua
 XalsSkins.lua
 Xals3D.lua
+XalsStyles.lua
 WhatsNew.lua
 Helpers.lua
 Engine.lua
@@ -24,4 +30,5 @@ PlacesArrow.lua
 Places.lua
 PlacesComb.lua
 SettingsPanel.lua
+MinimapButton.lua
 ChatCommands.lua
