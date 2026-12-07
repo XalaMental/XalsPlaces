@@ -6,5 +6,6 @@ local addonName, addonTable = ...
 addonTable.BrandStyle = {}
 addonTable.Engine = {}
 addonTable.Helpers = {}
+addonTable.MinimapButton = {}
 addonTable.SettingsPanel = {}
 addonTable.WhatsNew = {}
