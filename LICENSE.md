@@ -9,7 +9,8 @@ section that applies to the part you're interested in.
 
 Applies to all `.lua` and `.toc` files, and every custom asset inside the
 `Textures/` folder along with `Icon.png` - everything in this repository
-**except** the bundled fonts (section 2) and the Discord logo (section 3).
+**except** the bundled fonts (section 2), the Discord logo (section 3) and the
+libraries in `libs/` (section 4).
 
 Copyright (c) 2026 XalaMental. All rights reserved.
 
@@ -33,6 +34,18 @@ exactly as their own licenses permit.
 
 `Textures/DiscordLogo.png` is Discord's own logo, used unaltered to link to a
 Discord server. It belongs to Discord Inc.
+
+---
+
+## 4. Bundled Third-Party Libraries
+
+The minimap button uses these libraries, embedded under their own terms:
+
+* **`libs/LibStub/`** - LibStub, released into the public domain by its authors.
+* **`libs/CallbackHandler/`** - CallbackHandler-1.0, part of Ace3, under the BSD (2-clause) license.
+* **`libs/LibDataBroker/`** - LibDataBroker-1.1. The file states no license; it is shared under
+  the usual addon library convention.
+* **`libs/LibDBIcon/`** - LibDBIcon-1.0. Same note as above.
 
 ---
 
