@@ -14,16 +14,19 @@ A WoW: Forever addon: a tavern sign that opens into small piles of cards for the
 | Pets | Pet trainer (hunters) |
 | Class | Your class trainer |
 | Weapons | A weapon master for the skill you pick, limited to your class |
-| Profession | A trainer for the rank you pick: Apprentice, Journeyman, Expert or Artisan |
+| Profession | A trainer for your rank, or the next one once you have the points for it |
 
 * **Cards:** click the tavern sign and four piles open beside it (Town, Shops, Training, Workshop). Point at a pile and its cards fan out with the distance to the nearest one. Vendors, Weapons and Profession open a second row.
-* **Places compass:** distance and destination under a circling arrow, with the path on the world map and minimap as a line or dots. Drag to move; right-click to cancel.
+* **Places compass:** three arrows to choose from (open arc, needle, ring), the distance and destination, and a crimson trail on the world map and minimap as a line or dots. Drag to move; right-click to clear the compass, the map pin and TomTom's arrow.
+* **Menu:** switch places on or off from the four cards on the Home page, or search for a setting. A minimap button opens it.
 * **Shortest Path Forever** (optional) supplies walking paths. **TomTom** (optional) can point to the same spot.
-* Six skins.
 * With [Xal's Xpedited Routes](https://www.curseforge.com/wow/addons/xals-xpedited-routes) installed, Routes runs Places and this addon stays out of the way. Newer locations are used either way (Routes 3.3.0 and later).
 
 ## Screenshots
 
+![The menu](https://raw.githubusercontent.com/XalaMental/XalsPlaces/main/images/places-menu.png)
+![The three arrows](https://raw.githubusercontent.com/XalaMental/XalsPlaces/main/images/places-arrows.png)
+![The Compass page](https://raw.githubusercontent.com/XalaMental/XalsPlaces/main/images/places-compass.png)
 ![The four piles](https://raw.githubusercontent.com/XalaMental/XalsPlaces/main/images/places-piles.png)
 ![Town](https://raw.githubusercontent.com/XalaMental/XalsPlaces/main/images/places-town.png)
 ![Shops](https://raw.githubusercontent.com/XalaMental/XalsPlaces/main/images/places-shops.png)
