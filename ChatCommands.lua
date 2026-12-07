@@ -25,7 +25,7 @@ SlashCmdList["XALSPLACES"] = function(msg)
     elseif text == "help" then
         Help()
     elseif text == "stop" then
-        if addonTable.PlacesArrow then addonTable.PlacesArrow:Stop() end
+        Places:ClearTarget()
     elseif text == "button" or text == "button reset" then
         if Places.standDown then
             Say("Xal's Xpedited Routes is running Places: its button settings are under /xxr options.")
