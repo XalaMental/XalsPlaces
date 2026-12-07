@@ -27,14 +27,18 @@ local Brand = addonTable.BrandStyle
 -- ── Update this block every release to match CHANGELOG.md ──────
 -- (no "version" field here on purpose - see note above)
 W.WHATS_NEW = {
-    date = "December 4, 2026",
-    intro = "Cards instead of the honeycomb, and a nearest-vendor shortcut.",
+    date = "December 7, 2026",
+    intro = "A new menu, three new arrows and a new trail.",
     sections = {
         { heading = "New", items = {
-            "The honeycomb is gone. Click the tavern sign and four small piles of cards open beside it: Town, Shops, Training and Workshop.",
-            "Point at a pile and its cards fan out, each showing how far the nearest one is.",
-            "Vendors, weapon masters and professions open a second row of cards.",
-            "A Nearest Vendor card finds the closest vendor of any kind.",
+            "A new menu with a search box. Switch places on and off from the four cards on the Home page.",
+            "Three new arrows: open arc, needle and ring. Pick one on the Compass page.",
+            "The trail is crimson with a silver edge and ends in a red gem.",
+            "A new tavern sign, and a minimap button that opens the settings.",
+        } },
+        { heading = "Changed", items = {
+            "Professions show only what you can use, one rank at a time.",
+            "Right-clicking the compass now clears the map pin and TomTom's arrow too.",
         } },
     },
 }
@@ -134,7 +138,7 @@ local function BuildFrame(installedVersion)
         if prev then
             elem:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", indent - prevIndent, -gap)
         else
-            elem:SetPoint("TOPLEFT", f, "TOPLEFT", indent, -92)
+            elem:SetPoint("TOPLEFT", f, "TOPLEFT", indent, -92 - Brand.StyleLayout().bodyDrop)
         end
         prev, prevIndent = elem, indent
     end
