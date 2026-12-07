@@ -1,4 +1,24 @@
-# Xal's Places - Changelog
+# Xal's Places   Changelog
+
+## 1.2.0 - December 7, 2026
+
+---
+
+The more I used Places, the more the menu looked like every other settings window out there. I wanted something of our own that stands out without shouting, so I gave it painted art, a town banner and silver-rimmed buttons. Then the old gold arrow didn't fit anymore, so I traded it for something smaller and sharper. I liked all three that came out of it, so you get to pick. Thanks for being part of the Xal family.
+
+### 🆕 New
+- **A whole new menu** - painted art, a search box, and four cards on the Home page where you switch places on and off.
+- **Three new arrows** - open arc, needle and ring. Pick one on the Compass page.
+- **New trail** - crimson with a silver edge, ending in a red gem on your map and minimap.
+- **New tavern sign** - and a minimap button that opens the settings.
+
+### ⚙️ Changed
+- **Professions** - with both main professions picked, you only see your two, followed by Cooking, First Aid and Fishing.
+- **One rank at a time** - a profession shows your current rank, and swaps to the next once you have the points for it.
+- **One look** - the old skin picker is gone.
+
+### 🔧 Fixed
+- **Right-click clears it all** - I listed this in 1.1.0, but it didn't make it into that download. It's in this one.
 
 ## 1.1.0 - December 4, 2026
 
@@ -11,6 +31,9 @@ The honeycomb idea looked better in my head than it did in the game. Once I was 
 - **How far** - every card shows the distance to the nearest one.
 - **Second rows** - Vendors, weapon masters and professions open their own row of cards with a Back card, and a profession opens its four ranks.
 - **Nearest vendor** - a card that goes to the closest vendor of any kind. `/xplaces go vendor` does the same.
+
+### 🔧 Fixed
+- **Right-click clears it all** - right-clicking the compass (or `/xplaces stop`) now clears the map pin and TomTom's arrow too, so you don't have to open the world map to get rid of the route.
 
 ## 1.0.0 - December 1, 2026
 
