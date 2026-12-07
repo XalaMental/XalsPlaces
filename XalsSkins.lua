@@ -35,7 +35,7 @@ local addonName, addonTable = ...
 local Skins = {}
 addonTable.Skins = Skins
 
-Skins.ORDER = { "current", "ember", "bronze", "midnight", "indigo", "parchment" }
+Skins.ORDER = { "current", "ember", "bronze", "midnight", "indigo", "verdant", "glacier", "fel", "orchid", "ash", "teal", "parchment" }
 
 Skins.LABELS = {
     current = "Crimson (original)",
@@ -43,6 +43,12 @@ Skins.LABELS = {
     bronze = "Bronze ledger",
     midnight = "Midnight",
     indigo = "Indigo slate",
+    verdant = "Verdant",
+    glacier = "Glacier",
+    fel = "Fel",
+    orchid = "Orchid",
+    ash = "Ash",
+    teal = "Sea teal",
     parchment = "Parchment (light)",
 }
 
@@ -75,6 +81,42 @@ Skins.PALETTES = {
         window = "#14141A", panel = "#1C1C29", header = "#B9B9F5", text = "#ECECFA",
         body = "#ECECFA",
         desc = "#9C9CB8", line = "#4C4C80", tab = "#9C9CB8", tabSelected = "#E8A24A",
+        hover = "#FFFFFF", light = false, image = 0,
+    },
+    verdant = {
+        window = "#0A110C", panel = "#111B14", header = "#6FCF7A", text = "#E6F2E8",
+        body = "#E6F2E8",
+        desc = "#9DB0A2", line = "#2A4A33", tab = "#9DB0A2", tabSelected = "#6FCF7A",
+        hover = "#FFFFFF", light = false, image = 0,
+    },
+    glacier = {
+        window = "#090F14", panel = "#0F1A23", header = "#7FD6F0", text = "#E8F5FA",
+        body = "#E8F5FA",
+        desc = "#9AB3BF", line = "#27506A", tab = "#9AB3BF", tabSelected = "#7FD6F0",
+        hover = "#FFFFFF", light = false, image = 0,
+    },
+    fel = {
+        window = "#0A0F08", panel = "#121B0D", header = "#9BFF3B", text = "#EAF5DC",
+        body = "#EAF5DC",
+        desc = "#A3B28F", line = "#3B5E1E", tab = "#A3B28F", tabSelected = "#9BFF3B",
+        hover = "#FFFFFF", light = false, image = 0,
+    },
+    orchid = {
+        window = "#120B11", panel = "#1C121B", header = "#E36BAE", text = "#F6E6F0",
+        body = "#F6E6F0",
+        desc = "#B79DAE", line = "#5A2A4A", tab = "#B79DAE", tabSelected = "#E36BAE",
+        hover = "#FFFFFF", light = false, image = 0,
+    },
+    ash = {
+        window = "#0E0E10", panel = "#17171A", header = "#D9D9DE", text = "#F0F0F2",
+        body = "#F0F0F2",
+        desc = "#A0A0A8", line = "#46464E", tab = "#A0A0A8", tabSelected = "#D9D9DE",
+        hover = "#FFFFFF", light = false, image = 0,
+    },
+    teal = {
+        window = "#091112", panel = "#0F1B1D", header = "#3FD1C0", text = "#E3F5F2",
+        body = "#E3F5F2",
+        desc = "#93B2AE", line = "#1F5A56", tab = "#93B2AE", tabSelected = "#3FD1C0",
         hover = "#FFFFFF", light = false, image = 0,
     },
     parchment = {
