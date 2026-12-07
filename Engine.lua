@@ -13,8 +13,11 @@ frame:SetScript("OnEvent", function(_, event, name)
         if type(XalsPlacesDB) ~= "table" then XalsPlacesDB = {} end
         -- TomTom gets the spot too when it's installed, until switched off.
         if XalsPlacesDB.tomtomSyncEnabled == nil then XalsPlacesDB.tomtomSyncEnabled = true end
-        -- before any window is built
-        addonTable.Skins.Apply(Brand, XalsPlacesDB.skin)
+        -- Places has one look now: a color or style picked under the old Look page is
+        -- cleared, so everyone starts on the standard one. Done before any window is built.
+        XalsPlacesDB.skin, XalsPlacesDB.style = nil, nil
+        addonTable.Skins.Apply(Brand, nil)
+        Brand.ApplyStyle(nil)
     else
         -- a moment later, so Places has settled whether Routes is running it
         C_Timer.After(0, function() Engine:Init() end)
@@ -24,6 +27,7 @@ end)
 function Engine:Init()
     addonTable.SettingsPanel:Init()
     addonTable.WhatsNew:CheckAndShow()
+    addonTable.MinimapButton:Register()
 
     local Places = addonTable.Places
     if Places.standDown and not XalsPlacesDB.toldAboutRoutes then
