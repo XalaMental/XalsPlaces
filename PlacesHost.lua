@@ -14,4 +14,5 @@ addonTable.PlacesHost = {
     command = "/xplaces go",
     frame = "XalsPlaces",                  -- start of the on-screen frames' names
     db = function() return XalsPlacesDB end,
+    arrowLooks = true,                     -- carries the silver arrows (Textures\Arrow)
 }
