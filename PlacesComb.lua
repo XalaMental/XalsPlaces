@@ -8,10 +8,10 @@
 -- Shops, Training, Workshop), so the sign can be parked against the left edge of the screen.
 -- Pointing at a pile fans its cards out to the right, each with the distance to the nearest
 -- one. Click a card to go there. Vendors, Weapon masters and Professions open a second row
--- of cards (with a Back card first), and a profession opens a third with its four ranks.
+-- of cards (with a Back card first), and a profession opens a third with one rank: yours, or the next once you can learn it.
 -- Only the weapons your class can learn are shown (and the pet trainer only to hunters), the
--- professions you have learned get a gold edge, and among the ranks the one you learn next has
--- that edge and the ones you have are faded and checked.
+-- professions you have learned get a gold edge. With both main professions picked, only your two
+-- show, plus Cooking, First Aid and Fishing.
 -- (The file keeps its old name from when this was a honeycomb.)
 --
 -- Art: Textures\Places\ (Blender sources in ArtSource\Blender\places_real.py; the card shape
@@ -116,19 +116,21 @@ local function HasRank(rank, most)
     return (type(rank) == "number" and rank > 0) or (type(most) == "number" and most > 0)
 end
 
--- { [profession name] = highest skill it can reach now } for the professions learned
+-- { [profession name] = highest skill it can reach now } for the professions learned, and
+-- { [profession name] = skill points now }
 local function LearnedProfessions()
-    local learned = {}
-    local function Learned(name, most)
+    local learned, points = {}, {}
+    local function Learned(name, most, now)
         most = type(most) == "number" and most or 0
         learned[name] = math.max(learned[name] or 0, most)
+        if type(now) == "number" and not Hidden(now) then points[name] = math.max(points[name] or 0, now) end
     end
     if C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID then
         for name, info in pairs(PROF_INFO) do
             local ok, line = pcall(C_SkillInfo.GetSkillLineInfoByID, info[2])
             if ok and type(line) == "table" and not Hidden(line) and not line.isHeader
                 and HasRank(line.rank, line.maxRank) then
-                Learned(name, line.maxRank)
+                Learned(name, line.maxRank, line.rank)
             end
         end
     end
@@ -139,13 +141,47 @@ local function LearnedProfessions()
                 local _, _, rank, most, _, _, skillLine = GetProfessionInfo(slots[i])
                 if HasRank(rank, most) and not Hidden(skillLine) then
                     for name, info in pairs(PROF_INFO) do
-                        if info[2] == skillLine then Learned(name, most) end
+                        if info[2] == skillLine then Learned(name, most, rank) end
                     end
                 end
             end
         end
     end
-    return learned
+    return learned, points
+end
+
+-- The skill points it takes to learn Journeyman, Expert and Artisan. Cooking, First Aid and
+-- Fishing take more for Artisan, and have character level needs the others don't list.
+local RANK_POINTS = { [2] = 50, [3] = 125, [4] = 200 }
+
+local function CanLearnRank(name, i, points)
+    local need, level = RANK_POINTS[i], 0
+    if Places.SECONDARY[name] then
+        if i == 4 then need, level = 225, 35 end
+        if i == 3 and name == "Fishing" then level = 20 end
+    end
+    return need ~= nil and (points or 0) >= need and (UnitLevel("player") or 0) >= level
+end
+
+-- The professions worth a card. With both of your main professions picked, the other main
+-- ones are no use to you: your two are shown, plus Cooking, First Aid and Fishing, which
+-- don't count toward the two.
+local function UsefulProfessions(learned)
+    local mains = 0
+    for name in pairs(learned) do
+        if not Places.SECONDARY[name] then mains = mains + 1 end
+    end
+    -- main professions first, then Cooking, First Aid and Fishing
+    local list, extras = {}, {}
+    for _, name in ipairs(Places.PROFESSIONS) do
+        if Places.SECONDARY[name] then
+            extras[#extras + 1] = name
+        elseif mains < 2 or learned[name] then
+            list[#list + 1] = name
+        end
+    end
+    for _, name in ipairs(extras) do list[#list + 1] = name end
+    return list
 end
 
 -- How many of the ranks a skill cap covers (75 is Apprentice ... 300 is Artisan).
@@ -379,7 +415,7 @@ local function PlaceKinds(key)
         return list
     elseif key == "prof" then
         local list = {}
-        for _, name in ipairs(Places.PROFESSIONS) do list[#list + 1] = "prof_" .. name end
+        for _, name in ipairs(UsefulProfessions(LearnedProfessions())) do list[#list + 1] = "prof_" .. name end
         return list
     elseif key == "vendor" then
         return Places.VENDORS[1].kinds
@@ -429,7 +465,7 @@ local function Entries()
         end
     elseif sub == "prof" then
         local learned = LearnedProfessions()
-        for _, name in ipairs(Places.PROFESSIONS) do
+        for _, name in ipairs(UsefulProfessions(learned)) do
             local info = PROF_INFO[name]
             if info then
                 list[#list + 1] = { icon = info[1], first = name, learned = learned[name] ~= nil, more = true,
@@ -441,15 +477,19 @@ local function Entries()
         end
     elseif sub == "tier" then
         local name = tierProf
-        local held = RanksHeld(LearnedProfessions()[name])
-        for i, rank in ipairs(Places.RANKS) do
-            local source = Places:RankSource(name, i)
-            list[#list + 1] = { icon = PROF_INFO[name][1], first = rank.name,
-                second = source and (source .. ", " .. rank.cap) or ("to " .. rank.cap),
-                learned = i == held + 1, done = i <= held, click = function()
-                    Places:GoToCategory("prof", name, i)
-                end }
-        end
+        local learned, points = LearnedProfessions()
+        local held = RanksHeld(learned[name])
+        -- one card: your rank (it still sells recipes) until you have the points for the
+        -- next, then the next one takes its place. Not learned yet: Apprentice.
+        local upNext = held == 0 or CanLearnRank(name, held + 1, points[name])
+        local i = upNext and held + 1 or held
+        local rank = Places.RANKS[i]
+        local source = Places:RankSource(name, i)
+        list[#list + 1] = { icon = PROF_INFO[name][1], first = rank.name,
+            second = source and (source .. ", " .. rank.cap) or ("to " .. rank.cap),
+            learned = upNext, click = function()
+                Places:GoToCategory("prof", name, i)
+            end }
     elseif sub == "vendor" then
         for _, v in ipairs(Places.VENDORS) do
             local art = VENDOR_ART[v.key]
