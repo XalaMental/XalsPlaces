@@ -322,16 +322,26 @@ local function SetTargetViaRouter(mapID, x, y, label)
     return false, "it refused the route (answer: " .. tostring(started) .. (why and (", " .. tostring(why)) or "") .. ")"
 end
 
+-- What we put on the maps, so one right-click on the compass can take all of it away again.
+local placed = {}
+
+local function RemoveTomTom()
+    local uid = placed.tomtom
+    placed.tomtom = nil
+    if uid and TomTom and TomTom.RemoveWaypoint then pcall(TomTom.RemoveWaypoint, TomTom, uid) end
+end
+
 -- Hands the spot to TomTom when its sync is on. True when TomTom took it.
 local function SetTomTom(mapID, x, y, label)
     local db = Host.db()
     if not (db and db.tomtomSyncEnabled and TomTom and TomTom.AddWaypoint) then return false end
-    return (pcall(function()
-        TomTom:AddWaypoint(mapID, x, y, {
-            title = label, persistent = false, minimap = true, world = true, silent = true, crazy = true,
-            cleardistance = 10, arrivaldistance = 10,
-        })
-    end))
+    RemoveTomTom() -- the last one of ours goes, so only the newest is ever left
+    local ok, uid = pcall(TomTom.AddWaypoint, TomTom, mapID, x, y, {
+        title = label, persistent = false, minimap = true, world = true, silent = true, crazy = true,
+        cleardistance = 10, arrivaldistance = 10,
+    })
+    if ok and type(uid) == "table" then placed.tomtom = uid end
+    return ok
 end
 
 -- Points the arrow at a spot.
@@ -360,6 +370,7 @@ local function SetTarget(mapID, x, y, label)
             if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
                 C_SuperTrack.SetSuperTrackedUserWaypoint(true)
             end
+            placed.userPin = true
         end
     end)
 
@@ -373,6 +384,34 @@ local function SetTarget(mapID, x, y, label)
             beacon:Show(mapID, x, y, label)
         end
     end
+end
+
+-- Takes away everything Places has pointed at you: the compass, a walk Shortest Path was
+-- asked for, TomTom's arrow and the map pin. Right-clicking the compass and /xplaces stop
+-- both come here, so nobody has to open the world map to clear it.
+function Places:ClearTarget()
+    local compass = addonTable.PlacesArrow
+    if compass then compass:Stop() end
+
+    local spf = _G.ShortestPathForever
+    if type(spf) == "table" and type(spf.API) == "table" and type(spf.API.Cancel) == "function" then
+        pcall(spf.API.Cancel, ROUTER_OWNER)
+    end
+
+    RemoveTomTom()
+
+    if placed.userPin then
+        placed.userPin = false
+        pcall(function()
+            if C_Map.ClearUserWaypoint then C_Map.ClearUserWaypoint() end
+            if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
+                C_SuperTrack.SetSuperTrackedUserWaypoint(false)
+            end
+        end)
+    end
+
+    local beacon = addonTable.DungeonBeacon
+    if beacon and beacon.Clear then beacon:Clear() end
 end
 
 -- Up to three "Name in Zone" for a kind anywhere in the world, for your faction.
