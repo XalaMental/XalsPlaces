@@ -27,18 +27,17 @@ local Brand = addonTable.BrandStyle
 -- ── Update this block every release to match CHANGELOG.md ──────
 -- (no "version" field here on purpose - see note above)
 W.WHATS_NEW = {
-    date = "December 7, 2026",
-    intro = "A new menu, three new arrows and a new trail.",
+    date = "December 23, 2026",
+    intro = "A Next button, a find box and a minimap button that stays.",
     sections = {
         { heading = "New", items = {
-            "A new menu with a search box. Switch places on and off from the four cards on the Home page.",
-            "Three new arrows: open arc, needle and ring. Pick one on the Compass page.",
-            "The trail is crimson with a silver edge and ends in a red gem.",
-            "A new tavern sign, and a minimap button that opens the settings.",
+            "A Next button beside the compass leads you to the next nearest one.",
+            "A find box above the cards: type mailbox, forge or mining and press Enter.",
+            "The minimap button now stays when Xal's Xpedited Routes is installed, so you can change just the Places settings.",
         } },
         { heading = "Changed", items = {
-            "Professions show only what you can use, one rank at a time.",
-            "Right-clicking the compass now clears the map pin and TomTom's arrow too.",
+            "Updated to work with Forever 1.60.2.",
+            "Refreshed the list of places.",
         } },
     },
 }
