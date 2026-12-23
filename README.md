@@ -18,9 +18,10 @@ A WoW: Forever addon: a tavern sign that opens into small piles of cards for the
 
 * **Cards:** click the tavern sign and four piles open beside it (Town, Shops, Training, Workshop). Point at a pile and its cards fan out with the distance to the nearest one. Vendors, Weapons and Profession open a second row.
 * **Places compass:** three arrows to choose from (open arc, needle, ring), the distance and destination, and a crimson trail on the world map and minimap as a line or dots. Drag to move; right-click to clear the compass, the map pin and TomTom's arrow.
+* **Next and find:** a Next button beside the compass leads you to the next nearest one of the same kind. A find box above the cards takes a place you type, like `mailbox`, `forge` or `mining`.
 * **Menu:** switch places on or off from the four cards on the Home page, or search for a setting. A minimap button opens it.
 * **Shortest Path Forever** (optional) supplies walking paths. **TomTom** (optional) can point to the same spot.
-* With [Xal's Xpedited Routes](https://www.curseforge.com/wow/addons/xals-xpedited-routes) installed, Routes runs Places and this addon stays out of the way. Newer locations are used either way (Routes 3.3.0 and later).
+* With [Xal's Xpedited Routes](https://www.curseforge.com/wow/addons/xals-xpedited-routes) installed, Routes runs Places and this addon steps aside, but its minimap button stays as the way into just the Places settings. Newer locations are used either way (Routes 3.3.0 and later).
 
 ## Screenshots
 
@@ -39,6 +40,7 @@ A WoW: Forever addon: a tavern sign that opens into small piles of cards for the
 |---|---|
 | `/xplaces` | Settings |
 | `/xplaces go <place>` | Nearest place, for example `mailbox`, `ammo`, `daggers` or `mining` |
+| `/xplaces next` | The next nearest one of the same kind |
 | `/xplaces stop` | Put the compass away |
 | `/xplaces button`, `button reset` | Show, hide or reset the tavern sign |
 | `/xplaces help` | List the commands |
