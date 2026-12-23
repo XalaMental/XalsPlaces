@@ -2,8 +2,7 @@
 -- Xal's Places
 --
 -- The minimap launcher icon, via LibDataBroker + LibDBIcon. Left-click opens the settings.
--- With Xal's Xpedited Routes installed it runs Places and has its own button, so this one
--- steps aside.
+-- It stays with Xal's Xpedited Routes installed too, as the way into just the Places settings.
 local addonName, addonTable = ...
 local MinimapButton = addonTable.MinimapButton
 
@@ -14,7 +13,7 @@ local MINIMAP_ICON_SIZE = 34
 local NAME = "XalsPlaces"
 
 function MinimapButton:Register()
-    if self.registered or addonTable.Places.standDown or not addonTable.Places.supported then return end
+    if self.registered or not addonTable.Places.supported then return end
     if not (LibStub and XalsPlacesDB) then return end
 
     local ldb = LibStub("LibDataBroker-1.1"):NewDataObject(NAME, {
