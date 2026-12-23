@@ -1,5 +1,20 @@
 # Xal's Places   Changelog
 
+## 1.3.0 - December 23, 2026
+
+---
+
+Sometimes the nearest forge or mailbox is the one you can't use, because it's packed or it's across a wall. So I added a Next button beside the compass that sends you to the next closest one, and a find box where you just type what you want. I also made the minimap button stay when Routes is installed, because hunting for the Places settings was confusing. Thanks for being part of the Xal family.
+
+### 🆕 New
+- **Next button** - a small button beside the compass leads you to the next nearest one of the same kind, so a busy forge or a full mailbox queue never leaves you stuck. You can also type `/xplaces next`.
+- **Find box** - open the tavern sign and type a place above the cards, like mailbox, forge or mining, then press Enter.
+- **The minimap button stays** - with Xal's Xpedited Routes installed, it still opens just the Places settings.
+
+### ⚙️ Changed
+- **Forever 1.60.2** - Places now loads on the newest version.
+- **Places list** - refreshed the places it knows about.
+
 ## 1.2.0 - December 7, 2026
 
 ---
