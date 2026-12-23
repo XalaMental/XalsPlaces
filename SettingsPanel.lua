@@ -228,6 +228,14 @@ end
 --------------------------------------------------------------------------------
 -- The list that pops up on a card
 --------------------------------------------------------------------------------
+-- The Places these pages change. With Xal's Xpedited Routes installed it runs Places, so
+-- they work on its copy.
+local function Running()
+    local Places = addonTable.Places
+    if Places.standDown then return _G.XalsRoutesPlaces end
+    return Places.supported and Places or nil
+end
+
 local function CategoryLabel(key)
     for _, category in ipairs(addonTable.Places.CATEGORIES) do
         if category.key == key then return category.label end
@@ -238,7 +246,7 @@ end
 local function CountOn(pile)
     local n = 0
     for _, key in ipairs(pile.keys) do
-        if addonTable.Places:IsEnabled(key) then n = n + 1 end
+        if Running():IsEnabled(key) then n = n + 1 end
     end
     return n
 end
@@ -313,9 +321,9 @@ local function OpenPopup(pile, card, centerX)
     local under = note
     for i, key in ipairs(pile.keys) do
         local row = Row(body, 220, CategoryLabel(key), nil,
-            function() return addonTable.Places:IsEnabled(key) end,
+            function() return Running():IsEnabled(key) end,
             function(on)
-                addonTable.Places:SetEnabled(key, on)
+                Running():SetEnabled(key, on)
                 C_Timer.After(0, function() RefreshCount(pile) end)
             end, 13)
         row:SetPoint("TOPLEFT", under, "BOTTOMLEFT", i == 1 and -6 or 0, i == 1 and -5 or 0)
@@ -364,9 +372,9 @@ local function HomePage()
     last, lastX = banner, 0
 
     local message
-    if Places.standDown then
-        message = "Xal's Xpedited Routes is installed, so it runs Places for you: one tavern sign, and its settings are in Routes. Type /xxr options to open them."
-    elseif not Places.supported then
+    if Places.standDown and not Running() then
+        message = "Xal's Xpedited Routes is running Places. Update Routes to change these settings here, or type /xxr options."
+    elseif not Places.standDown and not Places.supported then
         message = "Places works on WoW: Forever."
     end
 
@@ -422,7 +430,7 @@ local function HomePage()
 end
 
 local function ButtonPage()
-    local Places = addonTable.Places
+    local Places = Running()
     Strip("StripButton", ICONS .. "innsign")
 
     Heading("HeadTavernSign", 14)
@@ -443,7 +451,8 @@ local function ButtonPage()
 end
 
 local function CompassPage()
-    local Arrow = addonTable.PlacesArrow
+    local Places = Running()
+    local Arrow = Places.Arrow or addonTable.PlacesArrow
     Strip("StripCompass", ART .. "CompassIcon")
 
     Heading("HeadCompass", 14)
@@ -503,14 +512,18 @@ local function CompassPage()
 end
 
 local function GuidesPage()
-    local Places = addonTable.Places
+    local Places = Running()
     Strip("StripGuides", ICONS .. "class")
 
     Heading("HeadRouter", 14)
     PageRow("Use its route", TEXT.router, function()
-        local saved = DB().places
+        local db = addonTable.Places.standDown and XalsXRDB or DB()
+        local saved = db.places
         return not (saved and saved.noRouter)
     end, function(on) Places:SetUseRouter(on) end)
+
+    -- Routes has its own TomTom setting
+    if addonTable.Places.standDown then return end
 
     Heading("HeadTomTom", 18)
     PageRow("Send the place to TomTom", "If TomTom is installed, its arrow points to the place as well.",
@@ -548,8 +561,8 @@ local function Fit()
 end
 
 local function Show(name)
-    -- with Routes running Places there is nothing to set here
-    if addonTable.Places.standDown or not addonTable.Places.supported then name = "Home" end
+    -- where Places cannot run there is nothing to set
+    if not Running() then name = "Home" end
     ClosePopup()
     active = name
     for key, tab in pairs(tabs) do tab:SetSelected(key == name) end
@@ -580,7 +593,7 @@ local function Search(text)
         Show(active)
         return
     end
-    if addonTable.Places.standDown or not addonTable.Places.supported then return end
+    if not Running() then return end
 
     for i, pile in ipairs(PILES) do
         for _, key in ipairs(pile.keys) do
