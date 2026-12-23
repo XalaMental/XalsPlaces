@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Xal's Places
 ## Version: @project-version@
 ## Notes: A tavern sign that opens into small piles of cards for the places you need on WoW: Forever - vendors, trainers, banks, mailboxes and more - each with how far the nearest one is, and a compass that leads you there.
