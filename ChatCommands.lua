@@ -11,6 +11,7 @@ local function Help()
     Say("Commands:")
     print("  |cff00ff00/xplaces|r - Opens the settings.")
     print("  |cff00ff00/xplaces go <place>|r - Points you at the nearest forge, anvil, fire, mailbox, inn, flight, stable, bank, auction, repair, vendor (any kind), general goods, food, reagents, ammo, pet trainer, a weapon master (for example /xplaces go daggers), your class trainer or a profession's trainer.")
+    print("  |cff00ff00/xplaces next|r - Leads you to the next nearest one of the same kind.")
     print("  |cff00ff00/xplaces stop|r - Puts the compass away.")
     print("  |cff00ff00/xplaces button|r - Shows or hides the tavern sign. |cff00ff00button reset|r puts it back.")
 end
