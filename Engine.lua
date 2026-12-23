@@ -25,14 +25,15 @@ frame:SetScript("OnEvent", function(_, event, name)
 end)
 
 function Engine:Init()
-    addonTable.SettingsPanel:Init()
+    -- with Routes running Places, its settings are in Routes: no entry in the AddOns list here
+    if not addonTable.Places.standDown then addonTable.SettingsPanel:Init() end
     addonTable.WhatsNew:CheckAndShow()
     addonTable.MinimapButton:Register()
 
     local Places = addonTable.Places
     if Places.standDown and not XalsPlacesDB.toldAboutRoutes then
         XalsPlacesDB.toldAboutRoutes = true
-        print("|cff00ccffXal's Places:|r Xal's Xpedited Routes is installed, so it runs Places for you - one tavern sign, with its settings under /xxr options.")
+        print("|cff00ccffXal's Places:|r Xal's Xpedited Routes is installed, so it runs Places for you - one tavern sign, with its settings on the Places minimap button or under /xxr options.")
     end
     -- An older Routes can't take the newer locations from here.
     if Places.standDown and not _G.XalsRoutesPlaces then
