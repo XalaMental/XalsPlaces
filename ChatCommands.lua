@@ -39,3 +39,29 @@ SlashCmdList["XALSPLACES"] = function(msg)
         Places:GoByWord((text:gsub("^go%s+", "")))
     end
 end
+
+-- Keys for Options > Key Bindings (see Bindings.xml): the next nearest one, and the tavern sign.
+-- With Xal's Xpedited Routes running Places, they work on its copy.
+BINDING_HEADER_XALSPLACES = "Xal's Places"
+BINDING_NAME_XALSPLACES_NEXT = "Lead me to the next nearest one"
+BINDING_NAME_XALSPLACES_SIGN = "Open or close the tavern sign"
+
+local function Running()
+    local Places = addonTable.Places
+    if Places.standDown then return _G.XalsRoutesPlaces end
+    return Places.supported and Places or nil
+end
+
+function XalsPlaces_Next()
+    local running = Running()
+    if running then running:GoToNext() end
+end
+
+function XalsPlaces_ToggleSign()
+    local running = Running()
+    if running and running.button then
+        running.button:Click()
+    else
+        print("|cff00ccffXal's Places:|r The tavern sign is hidden. Show it with /xplaces button.")
+    end
+end
