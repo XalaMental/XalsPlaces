@@ -1,0 +1,4 @@
+<Bindings>
+    <Binding name="XALSPLACES_NEXT" category="BINDING_HEADER_XALSPLACES"> XalsPlaces_Next() </Binding>
+    <Binding name="XALSPLACES_SIGN" category="BINDING_HEADER_XALSPLACES"> XalsPlaces_ToggleSign() </Binding>
+</Bindings>
