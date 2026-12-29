@@ -1,5 +1,14 @@
 # Xal's Places   Changelog
 
+## 1.3.1 - December 29, 2026
+
+---
+
+Clicking the Next button is fine when you're standing still, but not so great when you're running somewhere or in the middle of a fight. So I gave Places two keys you can set yourself, one for the next nearest place and one for the tavern sign. Thanks for being part of the Xal family.
+
+### 🆕 New
+- **Two keys** - find them under Options > Key Bindings > AddOns > Xal's Places: one leads you to the next nearest one, the other opens and closes the tavern sign. They work with Xal's Xpedited Routes installed too.
+
 ## 1.3.0 - December 23, 2026
 
 ---
