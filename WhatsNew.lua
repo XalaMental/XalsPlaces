@@ -27,17 +27,11 @@ local Brand = addonTable.BrandStyle
 -- ── Update this block every release to match CHANGELOG.md ──────
 -- (no "version" field here on purpose - see note above)
 W.WHATS_NEW = {
-    date = "December 23, 2026",
-    intro = "A Next button, a find box and a minimap button that stays.",
+    date = "December 29, 2026",
+    intro = "Two keys you can set yourself.",
     sections = {
         { heading = "New", items = {
-            "A Next button beside the compass leads you to the next nearest one.",
-            "A find box above the cards: type mailbox, forge or mining and press Enter.",
-            "The minimap button now stays when Xal's Xpedited Routes is installed, so you can change just the Places settings.",
-        } },
-        { heading = "Changed", items = {
-            "Updated to work with Forever 1.60.2.",
-            "Refreshed the list of places.",
+            "A key for the next nearest one, and a key for the tavern sign. Find them under Options > Key Bindings > AddOns > Xal's Places.",
         } },
     },
 }
